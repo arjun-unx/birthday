@@ -9,6 +9,8 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  // Dev only: lets a phone on your Wi-Fi load the dev server, e.g. DEV_ORIGINS=192.168.1.23
+  allowedDevOrigins: process.env.DEV_ORIGINS ? process.env.DEV_ORIGINS.split(",").map((s) => s.trim()) : [],
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
