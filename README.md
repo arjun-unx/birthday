@@ -1,146 +1,198 @@
 # For Bhavishya, On December 7
 
-*A little universe, made entirely for you.*
+*A little universe, made entirely for you.* A digital keepsake for Bhavishya's 24th birthday, by Arjun.
 
-An illustrated birthday website for Bhavishya, built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Anime.js 5, Framer Motion (existing transitions only), Lucide icons, Supabase (optional, for shared and private features), jsPDF and Astronomy Engine.
 
 ---
 
-## 1. Run it locally
+## 1. Two experiences
 
-You need Node.js 20 or newer.
-
-```bash
-cd birthday
-npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-Production build:
-
-```bash
-npm run build
-npm start
-```
-
-## 2. What's inside
-
-| Section (nav) | What it does |
+| When (Melbourne time) | What she sees |
 |---|---|
-| **Opening** | Night-sky intro that spells out her birthday, with a travelling star. Includes "Skip intro" and an optional music-box tune. |
-| **Home** | Main birthday hero illustration plus an interactive cake. Tap the candles or "Blow them all out" to get the wish and confetti. |
-| **Birthday** | Six illustrated "A Day That Belongs to You" chapters, a live **Melbourne-time countdown** (before, during and after Dec 7, never negative), and the main **birthday letter** in an envelope. |
-| **Our Story** | Ten-chapter interactive timeline with a sticky chapter rail. Chapter 3 (Republic Day) is a six-frame cinematic sequence ending on the exact quote. Followed by a 10-item **memory gallery** with a lightbox. |
-| **100 Reasons** | Ten categories × ten reasons as folded notes, with a progress bar, **Surprise Me**, and a "Read all 100" view. Progress is saved on her device. |
-| **Letters** | Eight timed letters, opening every 3 hours on Dec 7 (Melbourne). |
-| **Our Future** | Dream-board bucket list (add, complete, un-complete, categorise, delete, progress) and the "Two Hearts, One Sky" star map. |
-| **A Little Surprise** | The finale. |
+| **Before 00:00 on 7 Dec 2026** | **Only** the celestial countdown: a night sky, a ring of 24 hour-stars and 60 minute-stars that light up as time passes, a comet orbiting once a minute, her pet names, and the days, hours, minutes and seconds remaining. There's no nav and no birthday content, and none of it is in the page's HTML. |
+| **At 00:00** | The clock lights up, the screen glows, and the gift appears: "It's your day, Bhavishya! Happy 24th Birthday!" |
+| **Any visit after midnight** | The gift is waiting (the countdown is skipped). "Open Your Birthday Gift" unwraps it with an Anime.js sequence (ribbon, bow, lid, golden light, rising stars) and opens the birthday universe. |
 
-## 3. Editing the words
+**Time is authoritative.** The server decides the phase when it renders the page (`/` is dynamic). The browser then interpolates with `performance.now()`, a monotonic clock, and re-syncs with `/api/time` every minute, when the tab becomes visible again, and when the network returns. A wrong device clock, the visitor's timezone, background-tab throttling and refreshes can't change the result. Melbourne's daylight saving comes from the IANA database (`Intl`), with no hardcoded offsets.
 
-All personal content lives in `src/data/`, separate from the UI:
+**This is an experience gate, not a security boundary.** The birthday code ships as a separate JavaScript chunk that loads only after the gift opens, but a determined person could still find it. The genuinely private things are protected on the server: the timed letters, her notes, and the shared board.
+
+### Testing the midnight moment (development only)
+
+```
+npm run dev
+http://localhost:3000/?simulate=10      → midnight in 10 seconds
+http://localhost:3000/?simulate=after   → straight to the gift
+```
+
+`simulate` is ignored in production builds (`NODE_ENV === "production"`).
+
+---
+
+## 2. Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+Node 20 or newer. Without any environment variables, everything works except the shared and private features. Those show clear, honest "not set up yet" states (see §4).
+
+---
+
+## 3. What's inside, after the gift opens
+
+| Section | Highlights |
+|---|---|
+| **Birthday hero** | 24th-birthday greeting with her pet names, a line-by-line birthday message, an interactive cake (tap, no microphone), a hidden secret envelope, a **wish garden** (12 wishes, no repeats), six "A Day That Belongs to You" moments, and **Twenty-Four, and Becoming** (her growth, facts only) |
+| **Main letter** | The envelope arrives and settles, flips to show the wax seal, the seal breaks, the flap opens, the letter slides out and unfolds, and the signature draws itself. **Receive Your Letter** then offers **PDF download** (real A4 file via jsPDF), **Print** (dedicated A4 print stylesheet), **Copy**, **Share**, **Read again** and **Back**. Skippable at every stage. |
+| **The Story of Us** | Ten expanded chapters (intro, narrative and ending, all factual), with Republic Day as the emotional centre and the exact quote. **Watch it like a film** opens full-screen film mode: title cards, camera moves (push, pull, pan, rise), subtitles, play/pause/resume, previous and next chapter, restart chapter, skip, music, and a narration toggle. It never autoplays with sound. |
+| **Memory Gallery** | Ten moments, each opening into its full story |
+| **Frame of Us** | A storybook keepsake: 6 themes × 4 backgrounds × 4 expressions, a hidden message, full screen, **PNG download**, **print**, and **save favourite** |
+| **100 Reasons** | The **lantern festival**: 100 lanterns over a lake in 10 themes. Tap one and it rises and glows, then unfolds into a paper note. Includes **Surprise Me** (no repeats until all are seen), favourites, per-theme and overall progress, revisit all, start again, and a completion moment where all 100 gather into a heart. |
+| **Eight letters** | Each has its own cover art, colours, preview line and paper style (folded letter, postcard, diary, sticky note, airmail, parchment, dream paper, night sky) |
+| **A Thousand Things Still Waiting for Us** | Shared dream board: pin dreams (title, description, 10 categories, target date, sticker), Planned / In progress / Completed, favourites, a "Lived" gallery, a "What should we do next?" picker, recent activity, and "Added by Arjun / Bhavishya" with a portrait and timestamp |
+| **Two Hearts, One Sky** | A real star chart (see §6) |
+| **The Final Chapter** | Six movements: looking back, celebrating her, your present, your future (as dreams), the final letter, and the final reveal. Replayable. |
+| **Keepsakes** | Shortcuts to everything worth revisiting, plus a printable and downloadable **birthday card** |
+| **Before You Leave, One Little Thing…** | Her private note to you (see §4) |
+
+Music is an original music-box lullaby generated in the browser (`src/utils/musicBox.ts`). There are no audio files and nothing to license. It never autoplays; play, pause and mute are in the top bar and in the film.
+
+---
+
+## 4. Shared and private features (Supabase)
+
+These need a free Supabase project. Without one, the site says so honestly:
+
+- **Bucket list:** works on this device only, with a banner explaining that.
+- **Her note:** shows "The note box isn't connected yet" and offers **Copy my note**, so her words are never lost.
+- **Letter "opened" marks:** stay on her device. The letter schedule itself is always server-side.
+
+### Set-up (about 10 minutes)
+
+1. Create a project at https://supabase.com.
+2. **SQL Editor → New query**: paste `supabase/migrations/0001_birthday.sql` and run it. It creates `members` (seeded with your two email addresses), `bucket_items`, `letter_opens` and `feedback`, with row-level security, triggers and a realtime publication.
+3. **Authentication → URL configuration**: set **Site URL** to your production URL (e.g. `https://for-bhavishya.vercel.app`) and add it under **Redirect URLs**, plus `http://localhost:3000` for local testing.
+4. **Authentication → Providers → Email**: keep it enabled (magic links).
+5. **Recommended:** under **Authentication → Users**, use **Invite user** for both addresses, then turn off new sign-ups (**Authentication → Sign In / Providers → Allow new users to sign up**). Even without this, row-level security means only the two member emails can read or change anything.
+6. **Project Settings → API**: copy the URL, the `anon` key and the `service_role` key into your environment (see §5).
+
+### How identity and privacy work
+
+- Sign-in is a **magic link sent to the email address**. Identity comes from that verified email, never from a dropdown.
+- "Added by" and "Completed by" are **set by database triggers** from the signed-in user, so they can't be spoofed from the browser.
+- Only the two members can read or write the board (RLS `is_member()`).
+- Her notes are written **only by the server** (`/api/feedback`, using the service-role key) and are **readable only by the owner** (RLS `is_owner()`, which is you). There's no public API for reading them.
+- **Your private archive:** `https://<your-site>/notes`. It isn't linked anywhere. Sign in with your email to read her notes.
+- `/api/feedback` validates and trims every field, rate-limits to 6 notes per IP per hour, uses a hidden honeypot field against bots, and an idempotency key so a double tap can't save the same note twice.
+
+### Optional: email when she sends a note
+
+Create a key at https://resend.com, verify a sending domain, and set `RESEND_API_KEY`, `FEEDBACK_NOTIFY_TO` (your address) and `FEEDBACK_NOTIFY_FROM`. Nothing is emailed unless all three are set. The note is always saved first; the email is only a notification.
+
+---
+
+## 5. Environment variables
+
+Copy `.env.example` to `.env.local` for local use, and add the same values in Vercel under **Settings → Environment Variables**.
+
+| Variable | Where it's used | Required? |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | browser + server | For shared and private features |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | browser | Same (safe to expose; RLS protects data) |
+| `SUPABASE_SERVICE_ROLE_KEY` | **server only** (`/api/feedback`) | To save her notes. **Never** prefix with `NEXT_PUBLIC_`. |
+| `RESEND_API_KEY`, `FEEDBACK_NOTIFY_TO`, `FEEDBACK_NOTIFY_FROM` | server | Optional email |
+| `LETTERS_PREVIEW_KEY` | server | Optional: `/?preview=KEY` unlocks all eight letters so you can proofread |
+
+---
+
+## 6. The star map: what's real and what isn't
+
+- **Real:** 1,627 stars down to magnitude 5, with names and conventional constellation figures, from the d3-celestial dataset (Olaf Frohn, BSD-3-Clause, derived from Hipparcos and IAU names; `public/sky/`). Positions are converted from J2000 to the observer's altitude and azimuth with **Astronomy Engine** (precession and refraction included) for the chosen place and time. The Milky Way band follows the true galactic equator.
+- **Reference, not a recorded moment:** the exact time and place you looked up on 26 January 2019 aren't known, so the default is **9:00 pm IST over Chennai**, and the page says so. Change the place (Chennai, Coimbatore, Melbourne) and time, or switch to **Melbourne tonight**. Defaults live in `src/data/sky.ts`.
+- **Artistic:** the gold dashed line between "Arjun's star" (Sirius) and "Bhavishya's star" (Canopus) is labelled as decoration, not a constellation. She can choose different stars.
+- **Why 2D, not Three.js:** a planisphere (zenith in the centre, horizon at the rim) is far easier to read on a phone than a 3D dome, and costs a fraction of the CPU and battery. The catalogue loads lazily, only when the section approaches.
+
+---
+
+## 7. Editing the content
+
+Everything personal is in `src/data/`. You never need to touch a component to change wording.
 
 | File | Contents |
 |---|---|
-| `site.ts` | Names, birthday date, timezones, letter schedule, nav labels |
-| `birthday.ts` | Opening lines, hero copy, cake wish, the six day moments, countdown copy, **main letter**, star-map notes, **finale** |
-| `story.ts` | All ten story chapters and gallery captions |
-| `reasons.ts` | The 100 reasons |
-| `letterMeta.ts` | Titles and hints of the eight timed letters (public) |
-| `letters.server.ts` | **Bodies** of the eight timed letters (server-only, never sent early) |
-| `bucketList.ts` | Starting bucket-list items and categories |
-| `illustrations.ts` | Optional image overrides (see §5) |
+| `site.ts` | Names, dates, timezones, letter schedule (`LETTERS_START`, `LETTER_INTERVAL_HOURS`), nav |
+| `gate.ts` | Countdown and gift wording, pet names |
+| `birthday.ts` | Hero, birthday message, wishes, secret note, growth, day moments, **main letter**, **finale** (including the final letter), star notes |
+| `story.ts` | Ten chapters: intro, paragraphs, ending, film shots and subtitles, optional `narration` audio path |
+| `reasons.ts` | The 100 reasons (10 themes × 10, with lantern colours) |
+| `letterMeta.ts` | Eight letters: titles, previews, colours, paper styles |
+| `letters.server.ts` | **Bodies** of the eight letters (server-only) |
+| `frames.ts` | Frame of Us themes, backgrounds, expressions, hidden messages |
+| `bucketList.ts` | Categories, stickers, first dreams |
+| `sky.ts` | Star-map locations, reference time, your two stars |
+| `feedback.ts` | Note questions, reactions, confirmation text |
+| `illustrations.ts` | Optional painted-image overrides (§9) |
 
-One deliberate wording change: the finale says **"Almost eight years behind us"** rather than "Eight years behind us". On Dec 7, 2026 it's about 7 years 10 months since Jan 26, 2019. To use your original line, change `finale.closing[0]` in `birthday.ts`.
+Two honest wording choices: the finale says **"Almost eight years behind us"** (on Dec 7, 2026 it's about 7 years 10 months since Jan 26, 2019), and the star map labels its default time as a reference.
 
-## 4. How the timed letters work (and their limits)
+---
 
-- **Schedule:** letter *n* opens at `00:00 + 3n hours` on **7 Dec 2026, Australia/Melbourne**: 12 am, 3 am, 6 am, 9 am, 12 pm, 3 pm, 6 pm and 9 pm. The times are computed with the IANA timezone database (`Intl`), with no hardcoded offsets, so daylight saving is handled automatically. To change the start time or interval, edit `LETTERS_START` / `LETTER_INTERVAL_HOURS` in `site.ts`.
-- **Server-gated:** the letter text is in `letters.server.ts` and is only returned by `/api/letters/[id]` once the **server's** clock has passed the release time. Before that, the API answers `423 Locked`. Changing the phone's clock, refreshing, or reading the page source won't reveal a letter early.
-- **Clock:** the countdowns sync to `/api/time`, so a wrong device clock doesn't skew them.
-- **Refresh-safe:** release times are fixed moments, so nothing resets. "Read" marks are kept in her browser's localStorage.
-- **No notifications:** the site doesn't send push notifications or messages. She sees new letters when she opens the site. If you want her to know, send her a text at those times.
-- **Needs a server:** this only works on a host that runs Next.js API routes (Vercel, Netlify, or `npm start`). A pure static export won't deliver letters.
+## 8. Narration and video
 
-### Proofreading before the day (preview mode)
+- **Narration:** film mode plays a chapter's recording if you add one, e.g. put `ch3.mp3` in `public/narration/` and set `narration: "/narration/ch3.mp3"` on chapter 3 in `story.ts`. Only use real recordings of your own voice; nothing is synthesised. Subtitles always work without audio.
+- **Video:** no video-generation tool was available while building this, so the film is made from the original vector scenes with camera moves. `docs/VIDEO_MANIFEST.md` lists every shot, with prompts and the character references to use if you generate real clips later.
 
-Set an environment variable `LETTERS_PREVIEW_KEY` (for example in `.env.local`, or in your host's dashboard), then open:
+---
 
-```
-https://your-site/?preview=YOUR_KEY
-```
+## 9. Illustrations
 
-All eight letters unlock for you only. Without the key nothing changes. Keep the key private.
+Every picture is an original vector illustration drawn in code (`src/components/illustrations/`), with one `<Character>` component for both of you. That keeps faces, hair and complexion consistent across ages and outfits (`docs/CHARACTER_BIBLE.md`). No photographs are used anywhere. To swap a scene for a painted version, save it to `public/illustrations/<scene>.webp` and register it in `src/data/illustrations.ts` (prompts in `docs/ASSET_MANIFEST.md`).
 
-## 5. Illustrations: how to replace them
+---
 
-Every picture on the site is an **original vector illustration** drawn in code (`src/components/illustrations/`). A single `<Character>` component draws both of you, so faces, hair and skin tone stay consistent across ages (school, college, adult) and outfits. No photographs or downloaded images are used anywhere.
+## 10. Deploy (Vercel)
 
-To swap any scene for a painted illustration:
+1. Push to GitHub. Keep the repo **private**: the letter bodies and member emails are in the source.
+2. Import it at https://vercel.com/new (defaults are fine).
+3. Add the environment variables from §5.
+4. Deploy. Every later `git push` redeploys automatically.
 
-1. Create the image. `docs/ASSET_MANIFEST.md` has a ready-to-use prompt for every scene. Use a 3:2 ratio, ideally 2400×1600, in WebP or AVIF.
-2. Save it in `public/illustrations/`, e.g. `public/illustrations/birthday-hero.webp`.
-3. Register it in `src/data/illustrations.ts`:
-   ```ts
-   export const illustrationOverrides = {
-     "birthday-hero": "/illustrations/birthday-hero.webp",
-   };
-   ```
+---
 
-The new image then appears everywhere that scene is used: hero, story, gallery and lightbox. Remove the entry to go back to the vector version.
+## 11. What was tested
 
-**Reference photos:** the five reference photos mentioned in the brief weren't included with the request, so the characters are drawn from the written descriptions. To fine-tune a character (hair shape, skin tone, outfits), edit the constants at the top of `src/components/illustrations/Character.tsx` (`SKIN`, `HAIR`, `OUTFITS`). Keep the photos themselves out of `public/`: they should never ship with the site.
+- Countdown before midnight, a simulated 10-second approach, the midnight transition, the gift opening, and refresh after midnight going straight to the gift. The simulation is confirmed ignored in production. The pre-midnight HTML contains no birthday content.
+- Release times verified for `Australia/Melbourne` (letter 1 at 00:00 AEDT = 18:30 IST on 6 Dec).
+- Letter API returns `423 Locked` before release; preview key works; letter bodies are absent from client bundles; no secrets or emails in client bundles.
+- Cake, secret envelope, wish garden, envelope stages, PDF download (real file), print layout (rendered to A4), film mode, Frame PNG download, lanterns and reveals, all eight letter styles, dream board add / complete / favourite / picker (local mode), star selection, finale movements, keepsake card, feedback validation and the honest not-configured path.
+- Desktop (1280–1440 px) and phone (390 px): no horizontal overflow after fixing a grid min-width bug. Reduced motion respected throughout.
+- **Not testable here:** a live Supabase project (realtime, magic links, RLS) and Resend delivery, because no credentials exist in this environment. The SQL and integration code are complete, but please run the set-up in §4 and try both accounts once. Safari, Firefox and real iOS/Android devices weren't available either; Chromium desktop and mobile emulation were used.
 
-## 6. Deploy publicly (recommended: Vercel, free)
+---
 
-The easiest route, with full support for the timed letters:
-
-1. Push this folder to a GitHub repository (private is fine).
-2. Go to https://vercel.com/new, import the repository, and keep the defaults (it detects Next.js).
-3. *(Optional)* Under **Settings → Environment Variables**, add `LETTERS_PREVIEW_KEY`.
-4. Click **Deploy**. You get a link like `https://for-bhavishya.vercel.app`, which you can rename in project settings.
-
-Without GitHub: `npm i -g vercel`, then run `vercel` and later `vercel --prod` inside the folder.
-
-**Netlify** also works (it supports Next.js API routes automatically). Avoid plain static hosts such as GitHub Pages, because the letters need the server.
-
-**Timing:** December 7 begins in Melbourne at **6:30 pm IST on December 6**. Deploy and test the link on your own phone before then.
-
-## 7. Persistence and what's device-only
-
-| Feature | Where it's saved | Notes |
-|---|---|---|
-| Reasons discovered | Her browser (localStorage) | Per device |
-| Letters marked as read | Her browser | Per device. The release schedule itself is server-side. |
-| Bucket list | Her browser | **Doesn't sync** between her phone and yours. Shared, synced editing would need a database (e.g. Vercel KV, Supabase or Firebase) plus a small API. The data model in `bucketList.ts` is ready for that. |
-
-## 8. Music
-
-The optional music is an **original music-box lullaby generated in the browser** with the Web Audio API (`src/utils/musicBox.ts`). There are no audio files and no copyrighted music. It never autoplays: it starts only if she leaves "Play a soft music-box tune" ticked and taps **Enter**. Play/pause and mute stay in the top bar.
-
-## 9. Accessibility and performance
-
-- Semantic sections and headings, labelled buttons, keyboard-operable candles and stars, focus-trapped dialogs that close with Esc, live regions for countdowns and progress.
-- `prefers-reduced-motion` turns off animation site-wide (Framer `MotionConfig` plus CSS).
-- No raster images, so there are no heavy downloads. The illustrations are lightweight SVG. If you add painted images, `next/image` lazy-loads and optimises them.
-- Tap targets are at least 44 px. Tested at 390 px (phone) and 1440 px (desktop) with no horizontal overflow.
-
-## 10. Project structure
+## 12. Project structure
 
 ```
 src/
-  app/                 layout, page, global styles, API routes (/api/time, /api/letters)
-  components/          Nav, Opening, cake, cinematic sequence, carousel, audio controls
-    illustrations/     Character.tsx (both characters), primitives.tsx, scenes.tsx (27 scenes), Scene.tsx
-    ui/                Reveal, Modal, Confetti, StarField, SectionHeading
-  sections/            Hero, BirthdayDay, Countdown, BirthdayLetter, OurStory, Gallery,
-                       Reasons, Letters, BucketList, StarMap, Finale
-  data/                all editable content (see §3)
-  hooks/               useServerClock, useLocalStorage
-  utils/               timezone maths, seeded random, music box
-docs/
-  ASSET_MANIFEST.md    every illustration, where it's used, and a generation prompt
-  CHARACTER_BIBLE.md   character and design-system reference
+  app/            page (server-timed gate), layout, globals.css (incl. print), /notes, API routes
+  components/
+    gate/         CelestialCountdown, GiftBox, GateSky, BirthdayGate
+    birthday/     MessageSequence, WishGarden, SecretEnvelope
+    letter/       LetterPrint         print/  PrintProvider
+    story/        StoryFilm           frame/  FrameArt
+    bucket/       useBucketBoard      sky/    skyMath
+    keepsake/     BirthdayCard        illustrations/  Character, scenes, primitives
+    ui/           Modal, Reveal, Confetti, StarField, SectionHeading
+  sections/       Hero, BirthdayDay, Growth, Countdown, BirthdayLetter, OurStory, Gallery,
+                  FrameOfUs, Reasons, Letters, BucketList, StarMap, Finale, Keepsakes, Feedback
+  data/           all editable content (§7)
+  lib/supabase/   client, useMember (magic-link auth + membership)
+  hooks/ utils/   server clock, local storage, timezone maths, PDF, SVG→PNG, music box
+supabase/migrations/0001_birthday.sql
+public/sky/       star catalogue + licence
+docs/             CHARACTER_BIBLE.md, ASSET_MANIFEST.md, VIDEO_MANIFEST.md
 ```

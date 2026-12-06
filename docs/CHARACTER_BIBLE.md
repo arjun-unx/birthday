@@ -13,7 +13,7 @@ Change a value there and it updates in every scene.
 ## Bhavishya
 | | |
 |---|---|
-| Skin | Medium warm brown `#c68b65` (shade `#a8704f`) |
+| Skin | Warm medium brown `#bf825c` (shade `#a26948`) — a touch deeper than Arjun's |
 | Eyes | Dark brown `#4a2b1c`, softly arched brows, small flick at the outer lash |
 | Hair | Long, straight, dark black (`#1b1626`, blue-violet shine), soft side part sweeping right, strands framing the face, falling past the shoulders |
 | Smile | Warm and recognisable; `happy` is her default |
@@ -25,11 +25,12 @@ Change a value there and it updates in every scene.
 ## Arjun
 | | |
 |---|---|
-| Skin | Medium warm brown `#b67852` (shade `#985f40`) |
+| Skin | Warm medium brown `#c98f69` (shade `#ab7351`) — subtly lighter than Bhavishya's; never whitened or exaggerated |
 | Eyes | Dark brown, thick dark brows |
 | Hair | Thick, black, voluminous, swept up and slightly to the side (adult). Shorter and simpler at school. |
 | Face | Soft, slightly rounded jaw. Light moustache and subtle stubble (adult; faint at college; none at school). |
 | Outfits | `school` (white shirt, navy trousers), `college` (blue shirt), `casual` (navy tee), `black-polo`, `maroon-polo`, `shirt` (light blue, present day), `home` |
+| Rule | The complexion difference is subtle and natural. |
 | Personality | Playful, a little mischievous, shy around her, competitive at PT, supportive |
 
 ## Palette

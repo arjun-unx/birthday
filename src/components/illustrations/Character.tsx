@@ -38,8 +38,9 @@ export interface CharacterProps {
 }
 
 const SKIN = {
-  bhavishya: { base: "#c68b65", shade: "#a8704f", blush: "#e08a8a" },
-  arjun: { base: "#b67852", shade: "#985f40", blush: "#d98272" },
+  // Both warm medium-brown; Arjun a touch lighter, per the character bible.
+  bhavishya: { base: "#bf825c", shade: "#a26948", blush: "#e08a8a" },
+  arjun: { base: "#c98f69", shade: "#ab7351", blush: "#d98272" },
 };
 const HAIR = { base: "#1b1626", shine: "#3b3354", line: "#0e0b16" };
 const EYE = { iris: "#4a2b1c", pupil: "#1d100a", lash: "#1a1220" };
