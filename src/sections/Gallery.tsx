@@ -24,7 +24,7 @@ export function Gallery() {
 
   return (
     <div className="section-shell py-20 sm:py-24">
-      <SectionHeading kicker="Memory gallery" title="Little Frames of Us" sub="Tap any moment to step back into it." />
+      <SectionHeading kicker="Memory gallery" title="Memory Gallery" sub="Tap any moment to step back into it." />
       <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
         {chapters.map((ch, i) => (
           <li key={ch.id}>

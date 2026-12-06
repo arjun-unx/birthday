@@ -5,11 +5,16 @@ import { CinematicSequence } from "@/components/CinematicSequence";
 import { FrameCarousel } from "@/components/FrameCarousel";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { chapters, storyIntro } from "@/data/story";
+import { StoryFilm } from "@/components/story/StoryFilm";
+import { chapters, storyIntro, type StoryFrame } from "@/data/story";
+import { Clapperboard, Play } from "lucide-react";
+
+const uniqueFrames = (f: StoryFrame[]) => f.filter((x, i, a) => a.findIndex((y) => y.scene === x.scene) === i);
 
 /** The interactive timeline: a sticky chapter rail and ten illustrated chapters. */
 export function OurStory() {
   const [active, setActive] = useState(chapters[0].id);
+  const [film, setFilm] = useState<number | null>(null);
   const railRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -36,7 +41,20 @@ export function OurStory() {
     <div className="py-20 sm:py-28">
       <div className="section-shell">
         <SectionHeading kicker="Our story" title={storyIntro.heading} sub={storyIntro.sub} />
+        <div className="mt-8 flex justify-center">
+          <button type="button" className="btn-primary text-base" onClick={() => setFilm(0)}>
+            <Clapperboard className="h-5 w-5" /> {storyIntro.filmButton}
+          </button>
+        </div>
       </div>
+      <StoryFilm
+        open={film !== null}
+        startChapter={film ?? 0}
+        onClose={(id) => {
+          setFilm(null);
+          if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+        }}
+      />
 
       {/* chapter rail */}
       <nav aria-label="Story chapters" className="sticky top-16 z-30 mt-12 border-y border-cream/10 bg-midnight-950/85 backdrop-blur-md">
@@ -70,11 +88,16 @@ export function OurStory() {
                     Chapter {c.number} · {c.when}
                   </p>
                   <h3 className={`mt-3 font-serif text-cream ${c.cinematic ? "text-4xl sm:text-6xl" : "text-3xl sm:text-4xl"}`}>{c.title}</h3>
-                  <div className={`mt-5 space-y-4 body-copy ${c.cinematic ? "mx-auto max-w-2xl" : ""}`}>
+                  <p className={`mt-4 font-serif text-xl italic text-champagne/90 ${c.cinematic ? "mx-auto max-w-2xl" : ""}`}>{c.intro}</p>
+                  <div className={`mt-4 space-y-4 body-copy ${c.cinematic ? "mx-auto max-w-2xl" : ""}`}>
                     {c.paragraphs.map((p) => (
                       <p key={p}>{p}</p>
                     ))}
                   </div>
+                  {!c.cinematic && <p className="mt-5 border-l-2 border-champagne/40 pl-4 font-serif text-lg italic text-cream/75">{c.ending}</p>}
+                  <button type="button" onClick={() => setFilm(c.number - 1)} className="mt-5 inline-flex min-h-[40px] items-center gap-2 text-sm text-lavender hover:text-champagne">
+                    <Play className="h-4 w-4" /> Watch this chapter
+                  </button>
                   {c.quote && !c.cinematic && (
                     <blockquote className="mt-8">
                       <p className="font-serif text-4xl italic text-champagne sm:text-6xl">“{c.quote}”</p>
@@ -83,7 +106,7 @@ export function OurStory() {
                   )}
                 </div>
                 <div className={c.cinematic ? "mx-auto mt-12 max-w-4xl" : "order-1 lg:order-2"}>
-                  {c.cinematic ? <CinematicSequence frames={c.frames} quote={c.quote} /> : <FrameCarousel frames={c.frames} />}
+                  {c.cinematic ? <CinematicSequence frames={c.frames.filter((f) => f.caption || f.scene === "phone-message")} quote={c.quote} /> : <FrameCarousel frames={uniqueFrames(c.frames).filter((f) => f.caption)} />}
                 </div>
                 {c.cinematic && c.quote && (
                   <div className="mt-12 text-center">
@@ -92,7 +115,7 @@ export function OurStory() {
                       <p className="font-serif text-4xl italic text-champagne sm:text-6xl">“{c.quote}”</p>
                       <footer className="mt-3 text-sm text-cream/60">— Bhavishya, 26 January 2019</footer>
                     </blockquote>
-                    <p className="mx-auto mt-8 max-w-xl font-serif text-xl italic text-cream/80">That was the moment our feelings became mutual — and our story began.</p>
+                    <p className="mx-auto mt-8 max-w-xl font-serif text-xl italic text-cream/80">{c.ending}</p>
                   </div>
                 )}
               </Reveal>

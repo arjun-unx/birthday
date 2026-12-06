@@ -74,5 +74,5 @@ export const navItems = [
   { id: "reasons", label: "100 Reasons" },
   { id: "letters", label: "Letters" },
   { id: "future", label: "Our Future" },
-  { id: "surprise", label: "A Little Surprise" },
+  { id: "surprise", label: "Final Chapter" },
 ] as const;

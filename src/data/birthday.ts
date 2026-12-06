@@ -171,19 +171,47 @@ export const birthdayLetter = {
 };
 
 export const finale = {
-  heading: "Happy Birthday, Bhavishya.",
-  lines: [
-    "Today, I celebrate the person you are, the dreams you have, and the beautiful life ahead of you.",
-    "Thank you for being part of my life.",
-    "We have already lived through so many chapters. Some were close, some were far away, some were easy, and some asked us to be patient.",
-    "But our story is still being written.",
-    "I hope this year brings you everything you have been working towards.",
-    "And one day, I hope we get to look back at all these birthday surprises from the same home, in the same time zone, with no distance between us.",
-    "Until then, I will keep choosing you.",
+  heading: "The Final Chapter",
+  begin: "Begin the final chapter",
+  lookingBack: [
+    { scene: "school-campus", label: "School" },
+    { scene: "republic-stage", label: "Republic Day" },
+    { scene: "phone-message", label: "The confession" },
+    { scene: "farewell", label: "Farewell" },
+    { scene: "covid-call", label: "Video calls" },
+    { scene: "two-cities", label: "Different cities" },
+    { scene: "australia", label: "Australia" },
+    { scene: "families", label: "Family acceptance" },
+  ] as const,
+  celebrating: [
+    "Twenty-four years of becoming the person you are today.",
+    "I hope you are proud of yourself.",
+    "I hope you know how much your dreams matter.",
+    "I hope you never stop discovering new things about yourself.",
+    "Today, I celebrate you.",
   ],
-  // "Almost" keeps it accurate: Dec 7, 2026 is ~7 years 10 months after Jan 26, 2019.
-  closing: ["Almost eight years behind us. A lifetime of dreams ahead.", "Happy Birthday, my favourite person."],
-  signature: "Love, Arjun.",
+  present: "Two people. Two countries. One sky — and still cheering each other on, every single day.",
+  future: ["Travelling together", "A home of our own", "Coffee, side by side", "A birthday in the same place", "Everyday conversations", "New memories", "A shared future"],
+  futureNote: "Not memories yet. Dreams.",
+  letter: {
+    salutation: "Bhavishya,",
+    paragraphs: [
+      "If there's one thing I want you to take away from this whole little world, it's this: you deserve to be celebrated.",
+      "Not just today. Not just because it's your birthday. But because of the person you are, every single day.",
+      "I've watched our story grow through so many different versions of life. We began as two school students who barely knew what was waiting ahead. We grew up, studied, moved to different cities, faced the distance, built our own lives — and kept finding our way back to each other.",
+      "There are so many things we haven't experienced yet. So many places we haven't been. So many birthdays we haven't celebrated in the same room. So many ordinary days we haven't shared.",
+      "And honestly, those ordinary days are what I look forward to most.",
+      "I don't only dream about the big moments. I dream about the small ones too — being there when you've had a long day, hearing about your day without checking the clock, celebrating your achievements standing right beside you, going somewhere without planning around a time difference, and having a completely normal day together, then realising it's everything we once missed.",
+      "Until those days arrive, I hope you always feel appreciated, supported, and loved.",
+      "I hope 24 is a beautiful year for you. Keep growing. Keep dreaming. Keep becoming everything you want to be.",
+      "Happy birthday, my Baby, my Papa, my Shuttu, my Kutti, my Kanmani. I'm so proud of you, and so happy that our paths crossed.",
+      "Almost eight years behind us. So many beautiful chapters still ahead.",
+      "I would still choose you. Every time.",
+    ],
+    signoff: "With all my love,",
+    name: "Arjun",
+  },
+  closing: ["Happy 24th Birthday, Bhavishya.", "Our story is still being written.", "And I cannot wait for the chapters ahead."],
 };
 
 export const starMap = {

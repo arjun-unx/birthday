@@ -140,3 +140,16 @@ body {
   .print-caption { font-family: var(--font-hand), cursive; font-size: 20pt; color: #7a2335; margin-top: 6mm; }
   .print-sub { font-family: var(--font-serif), serif; font-style: italic; color: #7a5a48; }
 }
+
+/* Ken Burns camera moves for the story film */
+.kb-push, .kb-pull, .kb-pan-left, .kb-pan-right, .kb-rise { animation-timing-function: linear; animation-fill-mode: both; will-change: transform; }
+.kb-push { animation-name: kb-push; }
+.kb-pull { animation-name: kb-pull; }
+.kb-pan-left { animation-name: kb-pan-left; }
+.kb-pan-right { animation-name: kb-pan-right; }
+.kb-rise { animation-name: kb-rise; }
+@keyframes kb-push { from { transform: scale(1.02); } to { transform: scale(1.16); } }
+@keyframes kb-pull { from { transform: scale(1.18); } to { transform: scale(1.02); } }
+@keyframes kb-pan-left { from { transform: scale(1.14) translateX(4%); } to { transform: scale(1.14) translateX(-4%); } }
+@keyframes kb-pan-right { from { transform: scale(1.14) translateX(-4%); } to { transform: scale(1.14) translateX(4%); } }
+@keyframes kb-rise { from { transform: scale(1.12) translateY(4%); } to { transform: scale(1.12) translateY(-3%); } }
