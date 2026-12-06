@@ -16,9 +16,9 @@ import { StarMap } from "@/sections/StarMap";
 import { Nav } from "./Nav";
 import { Opening } from "./Opening";
 
-export function Experience() {
-  const [entered, setEntered] = useState(false);
-  const [music, setMusic] = useState(false);
+export function Experience({ skipIntro = false, initialMusic = false }: { skipIntro?: boolean; initialMusic?: boolean }) {
+  const [entered, setEntered] = useState(skipIntro);
+  const [music, setMusic] = useState(skipIntro && initialMusic);
 
   return (
     <MotionConfig reducedMotion="user">

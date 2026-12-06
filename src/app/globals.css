@@ -85,6 +85,16 @@ body {
   to { transform: translateY(12px); }
 }
 
+@keyframes gate-rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.gate-drift { animation: gate-drift 60s ease-in-out infinite alternate; }
+@keyframes gate-drift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(40px); }
+}
+
 .letter-paper {
   background:
     repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(201, 162, 95, 0.18) 32px),
