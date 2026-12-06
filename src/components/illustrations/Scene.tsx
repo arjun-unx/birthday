@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { illustrationOverrides } from "@/data/illustrations";
 import { sceneRegistry, type SceneKey } from "./scenes";
 import { H, W } from "./primitives";
@@ -16,7 +16,27 @@ interface SceneProps {
   decorative?: boolean;
 }
 
-export function Scene({ name, className = "", priority = false, fit = "slice", decorative = false }: SceneProps) {
+/** Renders a scene only once it comes near the viewport (then keeps it). Priority scenes render immediately. */
+function useNearViewport(eager: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(eager);
+  useEffect(() => {
+    if (near || !ref.current) return;
+    if (typeof IntersectionObserver === "undefined") return setNear(true);
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "800px 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [near]);
+  return { ref, near };
+}
+
+export function Scene({ name, className = "", priority = false, fit = "slice", decorative = false, lazy = true }: SceneProps & { lazy?: boolean }) {
+  const { ref, near } = useNearViewport(priority || !lazy);
   const raw = useId();
   const u = `s${raw.replace(/[^a-zA-Z0-9]/g, "")}`;
   const entry = sceneRegistry[name];
@@ -35,6 +55,10 @@ export function Scene({ name, className = "", priority = false, fit = "slice", d
         />
       </div>
     );
+  }
+
+  if (!near) {
+    return <div ref={ref} className={`bg-midnight-800/60 ${className}`} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : entry.label} aria-hidden={decorative || undefined} />;
   }
 
   const C = entry.C;

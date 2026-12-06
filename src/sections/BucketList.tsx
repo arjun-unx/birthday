@@ -14,6 +14,7 @@ import {
   LogOut,
   MapPin,
   Moon,
+  Pencil,
   Mountain,
   PartyPopper,
   Plane,
@@ -61,6 +62,7 @@ export function BucketList() {
   const [view, setView] = useState<"all" | "favs" | "done">("all");
   const [filter, setFilter] = useState<BucketCategoryId | "all">("all");
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<BucketItem | null>(null);
   const [burst, setBurst] = useState(0);
   const [pick, setPick] = useState<BucketItem | null>(null);
   const pickRef = useRef<HTMLDivElement>(null);
@@ -170,7 +172,7 @@ export function BucketList() {
             ) : (
               <ul className={`mt-6 grid gap-4 ${view === "done" ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                 {shown.map((i, k) => (
-                  <DreamCard key={i.id} item={i} tilt={((k * 53) % 5) - 2} compact={view === "done"} onStatus={(s) => setStatus(i, s)} onFav={() => board.patch(i.id, { favourite: !i.favourite })} onRemove={() => window.confirm(`Remove “${i.title}” from our board?`) && board.remove(i.id)} />
+                  <DreamCard key={i.id} item={i} tilt={((k * 53) % 5) - 2} compact={view === "done"} onStatus={(s) => setStatus(i, s)} onFav={() => board.patch(i.id, { favourite: !i.favourite })} onEdit={() => setEditing(i)} onRemove={() => window.confirm(`Remove “${i.title}” from our board?`) && board.remove(i.id)} />
                 ))}
               </ul>
             )}
@@ -246,11 +248,12 @@ export function BucketList() {
       )}
 
       <AddDream open={adding} onClose={() => setAdding(false)} onAdd={board.add} />
+      <AddDream key={editing?.id ?? "none"} open={editing !== null} initial={editing} onClose={() => setEditing(null)} onAdd={(d) => board.edit(editing!.id, d)} />
     </div>
   );
 }
 
-function DreamCard({ item, tilt, compact, onStatus, onFav, onRemove }: { item: BucketItem; tilt: number; compact: boolean; onStatus: (s: BucketStatus) => void; onFav: () => void; onRemove: () => void }) {
+function DreamCard({ item, tilt, compact, onStatus, onFav, onEdit, onRemove }: { item: BucketItem; tilt: number; compact: boolean; onStatus: (s: BucketStatus) => void; onFav: () => void; onEdit: () => void; onRemove: () => void }) {
   const c = cat(item.category);
   const CI = CAT_ICON[c.icon];
   const SI = STICKER[item.sticker] ?? Star;
@@ -302,6 +305,11 @@ function DreamCard({ item, tilt, compact, onStatus, onFav, onRemove }: { item: B
             {lived && item.completed_by && item.completed_by !== "This device" ? ` · lived, ticked by ${item.completed_by}` : ""}
           </span>
           {!compact && (
+            <button type="button" onClick={onEdit} aria-label={`Edit “${item.title}”`} className="grid h-8 w-8 place-items-center rounded-full text-midnight-700/40 hover:bg-midnight-900/5 hover:text-midnight-900">
+              <Pencil className="h-4 w-4" />
+            </button>
+          )}
+          {!compact && (
             <button type="button" onClick={onRemove} aria-label={`Remove “${item.title}”`} className="grid h-8 w-8 place-items-center rounded-full text-midnight-700/40 hover:bg-midnight-900/5 hover:text-[#a33a4a]">
               <Trash2 className="h-4 w-4" />
             </button>
@@ -312,12 +320,12 @@ function DreamCard({ item, tilt, compact, onStatus, onFav, onRemove }: { item: B
   );
 }
 
-function AddDream({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: (d: { title: string; description: string; category: BucketCategoryId; target_date: string | null; sticker: string }) => Promise<boolean> }) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState<BucketCategoryId>("experiences");
-  const [date, setDate] = useState("");
-  const [sticker, setSticker] = useState("star");
+function AddDream({ open, onClose, onAdd, initial = null }: { open: boolean; onClose: () => void; initial?: BucketItem | null; onAdd: (d: { title: string; description: string; category: BucketCategoryId; target_date: string | null; sticker: string }) => Promise<boolean> }) {
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [description, setDescription] = useState(initial?.description ?? "");
+  const [category, setCategory] = useState<BucketCategoryId>(initial?.category ?? "experiences");
+  const [date, setDate] = useState(initial?.target_date ?? "");
+  const [sticker, setSticker] = useState<string>(initial?.sticker ?? "star");
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: FormEvent) => {
@@ -327,17 +335,19 @@ function AddDream({ open, onClose, onAdd }: { open: boolean; onClose: () => void
     const ok = await onAdd({ title, description, category, target_date: date || null, sticker });
     setBusy(false);
     if (ok) {
-      setTitle("");
-      setDescription("");
-      setDate("");
+      if (!initial) {
+        setTitle("");
+        setDescription("");
+        setDate("");
+      }
       onClose();
     }
   };
 
   return (
-    <Modal open={open} onClose={onClose} label="Pin a new dream" className="bg-cream text-midnight-900">
+    <Modal open={open} onClose={onClose} label={initial ? "Edit this dream" : "Pin a new dream"} className="bg-cream text-midnight-900">
       <form onSubmit={submit} className="space-y-4 px-6 pb-8 pt-12 sm:px-8">
-        <p className="font-hand text-4xl text-[#7a2335]">Pin a new dream</p>
+        <p className="font-hand text-4xl text-[#7a2335]">{initial ? "Edit this dream" : "Pin a new dream"}</p>
         <div>
           <label htmlFor="d-title" className="text-sm font-semibold">
             What do we want to do?
@@ -385,7 +395,7 @@ function AddDream({ open, onClose, onAdd }: { open: boolean; onClose: () => void
           </fieldset>
         </div>
         <button type="submit" className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-midnight-900 px-6 font-semibold text-cream disabled:opacity-50" disabled={busy || !title.trim()} aria-busy={busy}>
-          <Plus className="h-4 w-4" /> {busy ? "Pinning…" : "Pin it to our world"}
+          <Plus className="h-4 w-4" /> {busy ? "Saving…" : initial ? "Save changes" : "Pin it to our world"}
         </button>
       </form>
     </Modal>

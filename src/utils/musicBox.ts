@@ -27,6 +27,21 @@ export class MusicBox {
   private step = 0;
   private muted = false;
   playing = false;
+  private listeners = new Set<() => void>();
+
+  /** Subscribe to play/pause/mute changes (so every control shows the real state). */
+  subscribe(fn: () => void) {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  }
+  private emit() {
+    this.listeners.forEach((l) => l());
+  }
+  get isMuted() {
+    return this.muted;
+  }
 
   private init() {
     if (this.ctx) return;
@@ -92,14 +107,30 @@ export class MusicBox {
     }
   };
 
-  async play() {
+  /**
+   * Starts the music. Call it directly from a tap/click handler: iOS Safari only
+   * lets audio start inside a user gesture. Resolves true only if audio is really running.
+   */
+  async play(): Promise<boolean> {
     this.init();
     const ctx = this.ctx!;
-    if (ctx.state === "suspended") await ctx.resume();
-    if (this.timer) return;
-    this.nextTime = ctx.currentTime + 0.1;
-    this.timer = setInterval(this.schedule, 150);
+    try {
+      if (ctx.state !== "running") await ctx.resume();
+    } catch {
+      /* resume refused */
+    }
+    if (ctx.state !== "running") {
+      this.playing = false;
+      this.emit();
+      return false;
+    }
+    if (!this.timer) {
+      this.nextTime = ctx.currentTime + 0.1;
+      this.timer = setInterval(this.schedule, 150);
+    }
     this.playing = true;
+    this.emit();
+    return true;
   }
 
   pause() {
@@ -107,11 +138,13 @@ export class MusicBox {
     this.timer = null;
     this.playing = false;
     this.ctx?.suspend();
+    this.emit();
   }
 
   setMuted(m: boolean) {
     this.muted = m;
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.16, this.ctx.currentTime, 0.1);
+    this.emit();
   }
 }
 

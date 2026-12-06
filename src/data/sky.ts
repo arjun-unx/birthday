@@ -35,5 +35,7 @@ export const skyCopy = {
   ],
   reference:
     "We don't know the exact minute we looked up that night, so this shows a reference moment: 9:00 pm over Chennai on 26 January 2019. Change the time and place below — the stars move to match.",
+  source:
+    "Star positions (J2000), names and constellation figures from d3-celestial by Olaf Frohn (BSD-3-Clause), derived from the Hipparcos catalogue and IAU names. Positions computed with Astronomy Engine (MIT).",
   ourLine: "The gold dashed line between our two stars is ours — an artistic touch, not an official constellation.",
 };

@@ -43,7 +43,7 @@ export function CinematicSequence({ frames, quote }: { frames: StoryFrame[]; quo
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 1.2, ease: "easeOut" }}
           >
-            <Scene name={frames[i].scene} className="h-full w-full" />
+            <Scene lazy={false} name={frames[i].scene} className="h-full w-full" />
           </motion.div>
         </AnimatePresence>
         {/* letterbox bars for a film feel */}

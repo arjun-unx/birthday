@@ -43,6 +43,7 @@ export function StarMap() {
   const [ours, setOurs] = useLocalStorage("bhavishya-our-stars", skyDefaults.ours);
   const [showLines, setShowLines] = useState(true);
   const placed = useRef<Placed[]>([]);
+  const [, setDrawn] = useState(0); // re-render after each draw so the info panel uses fresh positions
   const drag = useRef<{ x: number; rot: number; moved: boolean; pts: Map<number, { x: number; y: number }>; dist?: number; zoom?: number }>({ x: 0, rot: 0, moved: false, pts: new Map() });
 
   const loc = skyLocations.find((l) => l.id === locId)!;
@@ -88,6 +89,7 @@ export function StarMap() {
     if (!cv || !data) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const size = cv.clientWidth;
+    if (size < 80) return; // not laid out yet (or hidden) — the ResizeObserver will call again
     if (cv.width !== size * dpr) {
       cv.width = size * dpr;
       cv.height = size * dpr;
@@ -187,6 +189,7 @@ export function StarMap() {
     });
     ctx.globalAlpha = 1;
     placed.current = out;
+    setDrawn((n) => n + 1);
 
     // constellation names
     ctx.font = `${11 + (zoom > 1.6 ? 1 : 0)}px var(--font-sans), sans-serif`;
@@ -342,6 +345,10 @@ export function StarMap() {
     setRot(0);
   };
 
+  const brightNamed = useMemo(
+    () => (data ? data.stars.map((st, i) => ({ i, name: st[4], mag: st[2] })).filter((x) => x.name && x.mag < 2.6).sort((a, b) => a.name.localeCompare(b.name)) : []),
+    [data],
+  );
   const sel = selected !== null && data ? data.stars[selected] : null;
   const selPlaced = placed.current.find((p) => p.i === selected);
 
@@ -421,6 +428,21 @@ export function StarMap() {
             </div>
           </div>
 
+          {(
+            <div>
+              <label htmlFor="sky-find" className="text-xs text-cream/60">
+                Find a bright star
+              </label>
+              <select id="sky-find" disabled={!data} value={selected ?? ""} onChange={(e) => setSelected(e.target.value === "" ? null : Number(e.target.value))} className="mt-1 min-h-[44px] w-full rounded-xl border border-cream/15 bg-midnight-950/60 px-3 text-cream">
+                <option value="">{data ? "Choose a star…" : "Loading stars…"}</option>
+                {brightNamed.map((x) => (
+                  <option key={x.i} value={x.i}>
+                    {x.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <div className="min-h-[9rem] rounded-3xl border border-cream/10 bg-midnight-800/60 p-5" aria-live="polite">
             {sel ? (
               <>
@@ -433,6 +455,12 @@ export function StarMap() {
                   <dd>
                     {formatRA(sel[0])} / {formatDec(sel[1])}
                   </dd>
+                  {!selPlaced && (
+                    <>
+                      <dt>Position</dt>
+                      <dd>below the horizon at this time and place</dd>
+                    </>
+                  )}
                   {selPlaced && (
                     <>
                       <dt>Altitude / Azimuth</dt>
@@ -460,7 +488,7 @@ export function StarMap() {
 
           <p className="text-xs leading-relaxed text-cream/50">{skyCopy.reference}</p>
           <p className="text-xs leading-relaxed text-cream/50">{skyCopy.ourLine}</p>
-          {data && <p className="text-[0.65rem] leading-relaxed text-cream/35">{data.source} Positions computed with Astronomy Engine (MIT).</p>}
+          <p className="text-[0.65rem] leading-relaxed text-cream/35">{skyCopy.source}</p>
         </aside>
       </div>
     </div>

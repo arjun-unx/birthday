@@ -52,7 +52,7 @@ export function Gallery() {
         {c && (
           <div>
             <div className="aspect-[3/2]">
-              <Scene name={c.gallery.scene} className="h-full w-full" />
+              <Scene lazy={false} name={c.gallery.scene} className="h-full w-full" />
             </div>
             <div className="p-6 sm:p-8">
               <p className="kicker">{c.when}</p>

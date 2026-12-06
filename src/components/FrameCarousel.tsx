@@ -15,7 +15,7 @@ export function FrameCarousel({ frames }: { frames: StoryFrame[] }) {
       <div className="frame-art relative aspect-[4/3] sm:aspect-[3/2]">
         <AnimatePresence mode="sync">
           <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
-            <Scene name={frames[i].scene} className="h-full w-full" />
+            <Scene lazy={false} name={frames[i].scene} className="h-full w-full" />
           </motion.div>
         </AnimatePresence>
         {many && (

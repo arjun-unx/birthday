@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { countdownGate, giftGate } from "@/data/gate";
 import { serverNow, useServerClock } from "@/hooks/useServerClock";
+import { getMusicBox } from "@/utils/musicBox";
 import { remainingUntil } from "@/utils/time";
 import { CelestialCountdown } from "./CelestialCountdown";
 import { GateSky } from "./GateSky";
@@ -94,6 +95,8 @@ export function BirthdayGate({ targetMs, serverNowAtRender, simulated }: Props) 
 
   const openGift = useCallback(async () => {
     if (phase !== "gift") return;
+    // start audio inside the tap itself (required by iOS Safari)
+    if (music) getMusicBox().play();
     setPhase("opening");
     await gift.current?.open();
     try {
@@ -103,7 +106,7 @@ export function BirthdayGate({ targetMs, serverNowAtRender, simulated }: Props) 
     }
     setPhase("open");
     window.scrollTo(0, 0);
-  }, [phase]);
+  }, [phase, music]);
 
   if (phase === "open") return <Experience skipIntro initialMusic={music} />;
 
@@ -158,7 +161,7 @@ export function BirthdayGate({ targetMs, serverNowAtRender, simulated }: Props) 
               <Music className="h-4 w-4" /> Play a soft music-box tune
             </label>
             {openedBefore && phase === "gift" && (
-              <button type="button" onClick={() => setPhase("open")} className="text-xs text-cream/50 underline-offset-4 hover:text-champagne hover:underline">
+              <button type="button" onClick={() => { if (music) getMusicBox().play(); setPhase("open"); }} className="text-xs text-cream/50 underline-offset-4 hover:text-champagne hover:underline">
                 {giftGate.again}
               </button>
             )}

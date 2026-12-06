@@ -165,5 +165,32 @@ export function useBucketBoard(auth: MemberState) {
     [items, mode],
   );
 
-  return { items, mode, error, add, patch, remove, setStatus: (id: string, status: BucketStatus) => patch(id, { status }) };
+  const edit = useCallback(
+    async (id: string, d: NewDream): Promise<boolean> => {
+      setError(null);
+      const title = d.title.trim().slice(0, 120);
+      if (!title) {
+        setError("A dream needs a little title.");
+        return false;
+      }
+      const changes = { title, description: d.description.trim().slice(0, 600), category: d.category, target_date: d.target_date, sticker: d.sticker };
+      const before = items;
+      setItems((prev) => {
+        const next = prev.map((i) => (i.id === id ? { ...i, ...changes, updated_at: new Date().toISOString() } : i));
+        if (mode === "local") writeLocal(next);
+        return next;
+      });
+      if (mode !== "live") return true;
+      const { error: e } = await getSupabase()!.from("bucket_items").update(changes).eq("id", id);
+      if (e) {
+        setItems(before);
+        setError("Your changes didn't save. Please try again.");
+        return false;
+      }
+      return true;
+    },
+    [items, mode],
+  );
+
+  return { items, mode, error, add, edit, patch, remove, setStatus: (id: string, status: BucketStatus) => patch(id, { status }) };
 }

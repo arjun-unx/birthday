@@ -95,7 +95,7 @@ function Start({ onBegin }: { onBegin: () => void }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
       <div className="frame-art mb-10 aspect-[2/1] w-full max-w-2xl opacity-80">
-        <Scene name="finale" className="h-full w-full" />
+        <Scene lazy={false} name="finale" className="h-full w-full" />
       </div>
       <p className="kicker">The last scene</p>
       <h2 className="mt-4 font-serif text-5xl text-cream sm:text-7xl">{F.heading}</h2>
@@ -121,7 +121,7 @@ function LookingBack({ playing }: { playing: boolean }) {
       <div className="relative mt-6 aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-[1.5rem] border border-cream/10 shadow-soft">
         <AnimatePresence mode="sync">
           <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: "easeOut" }}>
-            <Scene name={item.scene as SceneKey} className="h-full w-full" />
+            <Scene lazy={false} name={item.scene as SceneKey} className="h-full w-full" />
           </motion.div>
         </AnimatePresence>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
@@ -151,7 +151,7 @@ function Celebrating({ playing }: { playing: boolean }) {
   return (
     <div className="relative flex flex-1 flex-col items-center justify-center text-center">
       <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem] opacity-30 blur-[2px]">
-        <Scene name="day-night" className="h-full w-full" decorative />
+        <Scene lazy={false} name="day-night" className="h-full w-full" decorative />
       </div>
       <div ref={ref} className="relative space-y-6 px-2">
         {F.celebrating.map((l, k) => (
@@ -170,7 +170,7 @@ function Present() {
       <p className="kicker">Our present</p>
       <div className="relative mt-6 aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-[1.5rem] border border-cream/10 shadow-soft">
         <div className={`h-full w-full ${reduceMotion() ? "" : "kb-pull"}`} style={{ animationDuration: "7000ms" }}>
-          <Scene name="same-moon" className="h-full w-full" />
+          <Scene lazy={false} name="same-moon" className="h-full w-full" />
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-xl font-serif text-2xl italic text-cream/90" style={{ animation: "gate-rise 1.2s .8s ease both" }}>
@@ -192,7 +192,7 @@ function Future({ playing }: { playing: boolean }) {
       <p className="kicker">Our future</p>
       <div className="relative mt-6 aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-[1.5rem] border border-cream/10 shadow-soft">
         <div className={`h-full w-full ${reduceMotion() ? "" : "kb-rise"}`} style={{ animationDuration: "14000ms" }}>
-          <Scene name="future-dream" className="h-full w-full" />
+          <Scene lazy={false} name="future-dream" className="h-full w-full" />
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(255,244,214,0.35))]" />
         <p key={i} className="absolute inset-x-0 top-6 font-hand text-4xl text-midnight-900 [text-shadow:0_0_20px_rgba(255,250,240,0.9)]" style={{ animation: "gate-rise .8s ease both" }}>
@@ -265,7 +265,7 @@ function Reveal({ onReplay }: { onReplay: () => void }) {
     <div ref={ref} className="relative flex flex-1 flex-col items-center justify-center text-center">
       <div className="relative w-full max-w-4xl overflow-hidden rounded-[2rem]">
         <div className={`aspect-[16/10] w-full ${reduceMotion() ? "" : "kb-rise"}`} style={{ animationDuration: "12000ms" }}>
-          <Scene name="finale" className="h-full w-full" />
+          <Scene lazy={false} name="finale" className="h-full w-full" />
         </div>
         <svg viewBox="0 0 1000 625" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
           <polyline className="heart-line" points={[...heart, heart[0]].map((p) => p.join(",")).join(" ")} fill="none" stroke="#e8c98f" strokeWidth={1.6} strokeDasharray="900" strokeDashoffset="0" opacity={0.8} />

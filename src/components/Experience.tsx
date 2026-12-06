@@ -20,6 +20,7 @@ import { StarMap } from "@/sections/StarMap";
 import { Nav } from "./Nav";
 import { Opening } from "./Opening";
 import { PrintProvider } from "./print/PrintProvider";
+import { SectionBoundary as B } from "./ui/SectionBoundary";
 
 export function Experience({ skipIntro = false, initialMusic = false }: { skipIntro?: boolean; initialMusic?: boolean }) {
   const [entered, setEntered] = useState(skipIntro);
@@ -42,40 +43,40 @@ export function Experience({ skipIntro = false, initialMusic = false }: { skipIn
         <Nav musicOn={music} />
         <main>
           {/* 1 · The birthday comes first */}
-          <Hero />
+          <B name="Hero"><Hero /></B>
           <section id="birthday" aria-label="Your birthday">
-            <BirthdayDay />
-            <Growth />
-            <Countdown />
-            <BirthdayLetter />
+            <B name="BirthdayDay"><BirthdayDay /></B>
+            <B name="Growth"><Growth /></B>
+            <B name="Countdown"><Countdown /></B>
+            <B name="BirthdayLetter"><BirthdayLetter /></B>
           </section>
           {/* 2 · The story, as a film, plus the keepsake frame */}
           <section id="story" aria-label="The Story of Us">
-            <OurStory />
-            <Gallery />
-            <FrameOfUs />
+            <B name="OurStory"><OurStory /></B>
+            <B name="Gallery"><Gallery /></B>
+            <B name="FrameOfUs"><FrameOfUs /></B>
           </section>
           {/* 3 · The most personal surprises */}
           <section id="reasons" aria-label="100 reasons">
-            <Reasons />
+            <B name="Reasons"><Reasons /></B>
           </section>
           <section id="letters" aria-label="Eight letters">
-            <Letters />
+            <B name="Letters"><Letters /></B>
           </section>
           {/* 4 · Our future and our sky */}
           <section id="future" aria-label="Our future">
-            <BucketList />
-            <StarMap />
+            <B name="BucketList"><BucketList /></B>
+            <B name="StarMap"><StarMap /></B>
           </section>
           {/* 5 · The ending, keepsakes, and her note */}
           <section id="surprise" aria-label="The final chapter">
-            <Finale />
+            <B name="Finale"><Finale /></B>
           </section>
           <section aria-label="Keepsakes">
-            <Keepsakes />
+            <B name="Keepsakes"><Keepsakes /></B>
           </section>
           <section aria-label="A note for Arjun">
-            <Feedback />
+            <B name="Feedback"><Feedback /></B>
           </section>
         </main>
         <footer className="border-t border-cream/10 py-10 text-center text-sm text-cream/50">

@@ -72,6 +72,10 @@ begin
   if new.status = 'completed' and (tg_op = 'INSERT' or old.status is distinct from 'completed') then
     new.completed_by := public.member_name();
     new.completed_at := now();
+  elsif new.status = 'completed' then
+    -- still completed: the original "who/when" can't be rewritten by a client
+    new.completed_by := old.completed_by;
+    new.completed_at := old.completed_at;
   elsif new.status <> 'completed' then
     new.completed_by := null;
     new.completed_at := null;

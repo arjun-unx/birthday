@@ -106,15 +106,16 @@ export function StoryFilm({ open, startChapter = 0, onClose }: { open: boolean; 
     setStarted(true);
     setPlaying(true);
   };
+  useEffect(() => {
+    const mb = getMusicBox();
+    const sync = () => setMusic(mb.playing);
+    sync();
+    return mb.subscribe(sync);
+  }, []);
   const toggleMusic = async () => {
     const mb = getMusicBox();
-    if (music) {
-      mb.pause();
-      setMusic(false);
-    } else {
-      await mb.play();
-      setMusic(true);
-    }
+    if (mb.playing) mb.pause();
+    else await mb.play();
   };
   const close = () => {
     setPlaying(false);
@@ -150,11 +151,11 @@ export function StoryFilm({ open, startChapter = 0, onClose }: { open: boolean; 
               <>
                 {/* portrait screens: soft blurred fill behind the full, uncropped scene */}
                 <div className="absolute inset-0 scale-110 opacity-60 blur-2xl portrait:block landscape:hidden" aria-hidden>
-                  <Scene name={beat.frame.scene} className="h-full w-full" decorative />
+                  <Scene lazy={false} name={beat.frame.scene} className="h-full w-full" decorative />
                 </div>
                 <div className={`relative h-full w-full ${shotClass}`} style={{ animationDuration: `${duration(beat)}ms`, animationPlayState: playing ? "running" : "paused" }}>
-                  <Scene name={beat.frame.scene} className="h-full w-full landscape:block portrait:hidden" />
-                  <Scene name={beat.frame.scene} fit="meet" className="h-full w-full portrait:block landscape:hidden" />
+                  <Scene lazy={false} name={beat.frame.scene} className="h-full w-full landscape:block portrait:hidden" />
+                  <Scene lazy={false} name={beat.frame.scene} fit="meet" className="h-full w-full portrait:block landscape:hidden" />
                 </div>
               </>
             ) : (

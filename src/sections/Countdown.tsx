@@ -21,7 +21,7 @@ export function Countdown() {
       <Reveal className="relative overflow-hidden rounded-[2rem] border border-champagne/20 bg-gradient-to-br from-midnight-800 via-midnight-900 to-[#2a2155] px-5 py-12 text-center shadow-soft sm:px-12">
         <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-lavender/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-champagne/10 blur-3xl" />
-        <p className="kicker">{countdownCopy.heading}</p>
+        <h2 className="kicker">{phase === "during" ? "It's your day" : phase === "after" ? "Your birthday" : countdownCopy.heading}</h2>
 
         <div aria-live="polite" className="mt-6">
           {phase === null && <div className="mx-auto h-28 max-w-md animate-pulse rounded-2xl bg-cream/5" />}

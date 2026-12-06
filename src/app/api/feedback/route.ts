@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
-import { FEEDBACK_LIMITS, feedbackCopy } from "@/data/feedback";
+import { feedbackCopy } from "@/data/feedback";
+import { validateFeedback } from "@/lib/feedbackValidation";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,6 @@ function limited(ip: string) {
   return recent.length > 6;
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function POST(req: NextRequest) {
@@ -27,24 +27,11 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: "That note couldn't be read." }, { status: 400 });
   }
-  const b = body as { answers?: Record<string, unknown>; reactions?: unknown; message?: unknown; website?: unknown; clientId?: unknown };
-
-  // honeypot: real people never fill this hidden field
-  if (typeof b.website === "string" && b.website.trim()) return NextResponse.json({ ok: true });
-
-  const allowedQ = new Set(feedbackCopy.questions.map((q) => q.id));
-  const answers: Record<string, string> = {};
-  for (const [k, v] of Object.entries(b.answers ?? {})) {
-    if (allowedQ.has(k) && typeof v === "string" && v.trim()) answers[k] = v.trim().slice(0, FEEDBACK_LIMITS.answer);
-  }
-  const allowedR = new Set(feedbackCopy.reactions);
-  const reactions = Array.isArray(b.reactions) ? [...new Set(b.reactions.filter((r): r is string => typeof r === "string" && allowedR.has(r)))] : [];
-  const message = typeof b.message === "string" ? b.message.trim().slice(0, FEEDBACK_LIMITS.message) : "";
-  const clientId = typeof b.clientId === "string" && UUID.test(b.clientId) ? b.clientId : null;
-
-  if (!message && !Object.keys(answers).length && !reactions.length) {
-    return NextResponse.json({ error: "Write a little something (or pick a reaction) before sending." }, { status: 422 });
-  }
+  const v = validateFeedback(body);
+  if (!v.ok) return NextResponse.json({ error: v.error }, { status: 422 });
+  // honeypot: bots fill the hidden field; pretend success, store nothing
+  if (v.spam) return NextResponse.json({ ok: true });
+  const { answers, reactions, message, clientId } = v.value;
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

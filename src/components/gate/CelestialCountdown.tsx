@@ -128,7 +128,7 @@ export function CelestialCountdown({ left, reduce }: Props) {
         {/* centre text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center">
           <p className="font-hand text-lg text-lavender sm:text-xl">{countdownGate.forLine}</p>
-          <p className="mt-1 bg-gradient-to-b from-cream via-[#f6e4c0] to-champagne bg-clip-text font-serif text-[2.1rem] font-semibold tracking-[0.16em] text-transparent sm:text-5xl">BHAVISHYA</p>
+          <h1 className="mt-1 bg-gradient-to-b from-cream via-[#f6e4c0] to-champagne bg-clip-text font-serif text-[2.1rem] font-semibold tracking-[0.16em] text-transparent sm:text-5xl">BHAVISHYA</h1>
           <p className="mt-2 text-[0.62rem] font-semibold tracking-[0.42em] text-champagne/80 sm:text-xs">DECEMBER 7, 2026</p>
         </div>
       </div>

@@ -9,30 +9,29 @@ export function AudioControls({ autoStart }: { autoStart: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
 
+  // reflect the real state of the shared music box (film mode can change it too)
   useEffect(() => {
-    if (!autoStart) return;
-    getMusicBox()
-      .play()
-      .then(() => setPlaying(true))
-      .catch(() => setPlaying(false));
+    const mb = getMusicBox();
+    const sync = () => {
+      setPlaying(mb.playing);
+      setMuted(mb.isMuted);
+    };
+    sync();
+    return mb.subscribe(sync);
+  }, []);
+
+  // music was already started inside the gift-opening tap; this only confirms it
+  useEffect(() => {
+    if (autoStart && !getMusicBox().playing) getMusicBox().play();
   }, [autoStart]);
 
   const toggle = async () => {
     const mb = getMusicBox();
-    if (mb.playing) {
-      mb.pause();
-      setPlaying(false);
-    } else {
-      await mb.play();
-      setPlaying(true);
-    }
+    if (mb.playing) mb.pause();
+    else await mb.play();
   };
 
-  const toggleMute = () => {
-    const next = !muted;
-    getMusicBox().setMuted(next);
-    setMuted(next);
-  };
+  const toggleMute = () => getMusicBox().setMuted(!muted);
 
   return (
     <div className="flex items-center gap-1">

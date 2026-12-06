@@ -451,7 +451,7 @@ function Completion({ open, onClose, onRevisit }: { open: boolean; onClose: () =
         </div>
         <p className="mt-4 font-hand text-3xl text-champagne">{reasonsIntro.completion.sign}</p>
         <div className="mx-auto mt-6 aspect-[2/1] max-w-md overflow-hidden rounded-2xl">
-          <Scene name="finale" className="h-full w-full" />
+          <Scene lazy={false} name="finale" className="h-full w-full" />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button type="button" className="btn-primary" onClick={onRevisit}>
