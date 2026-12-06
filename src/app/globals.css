@@ -112,3 +112,31 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ───────────────────────── print ───────────────────────── */
+#print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  html, body { background: #fff !important; }
+  body > *:not(#print-root) { display: none !important; }
+  #print-root { display: block !important; color: #2e2438; }
+  #print-root * { animation: none !important; transition: none !important; }
+
+  .print-letter { font-family: var(--font-serif), Georgia, serif; font-size: 12.5pt; line-height: 1.6; max-width: 170mm; margin: 0 auto; }
+  .print-letter-head { display: flex; justify-content: space-between; font-style: italic; color: #7a5a48; font-size: 11pt; }
+  .print-to { font-family: var(--font-hand), cursive; font-size: 15pt; font-style: normal; }
+  .print-title { text-align: center; font-weight: 500; font-size: 24pt; color: #7a2335; margin: 10mm 0 2mm; }
+  .print-title::after { content: ""; display: block; width: 30mm; margin: 3mm auto 0; border-top: 0.4mm solid #d6ba80; }
+  .print-salutation { font-family: var(--font-hand), cursive; font-size: 20pt; color: #7a2335; margin: 8mm 0 4mm; }
+  .print-p { margin: 0 0 3.5mm; text-align: left; orphans: 3; widows: 3; }
+  .print-sign { text-align: right; margin-top: 10mm; break-inside: avoid; }
+  .print-sign p { margin: 0; font-style: italic; }
+  .print-name { font-family: var(--font-hand), cursive !important; font-style: normal !important; font-size: 30pt; color: #7a2335; }
+  .print-ornament { text-align: center; color: #d6ba80; margin-top: 8mm; }
+
+  .print-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240mm; text-align: center; }
+  .print-frame svg, .print-frame img { width: 100%; max-width: 174mm; height: auto; break-inside: avoid; }
+  .print-caption { font-family: var(--font-hand), cursive; font-size: 20pt; color: #7a2335; margin-top: 6mm; }
+  .print-sub { font-family: var(--font-serif), serif; font-style: italic; color: #7a5a48; }
+}

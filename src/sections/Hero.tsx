@@ -6,7 +6,10 @@ import { BirthdayCake } from "@/components/BirthdayCake";
 import { Scene } from "@/components/illustrations/Scene";
 import { StarField } from "@/components/ui/StarField";
 import { Reveal } from "@/components/ui/Reveal";
-import { hero } from "@/data/birthday";
+import { MessageSequence } from "@/components/birthday/MessageSequence";
+import { SecretEnvelope } from "@/components/birthday/SecretEnvelope";
+import { WishGarden } from "@/components/birthday/WishGarden";
+import { birthdayMessage, hero } from "@/data/birthday";
 
 export function Hero() {
   return (
@@ -24,9 +27,12 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3 }}
           >
-            Happy Birthday, <span className="bg-gradient-to-r from-champagne via-[#f6d3dc] to-lavender bg-clip-text italic text-transparent">Bhavishya!</span>
+            Happy 24th Birthday, <span className="bg-gradient-to-r from-champagne via-[#f6d3dc] to-lavender bg-clip-text italic text-transparent">Bhavishya!</span>
           </motion.h1>
-          <motion.p className="body-copy mt-6 text-pretty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
+          <motion.p className="mt-4 font-hand text-2xl text-lavender sm:text-3xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+            {hero.petNames}
+          </motion.p>
+          <motion.p className="body-copy mt-5 text-pretty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.8 }}>
             {hero.sub}
           </motion.p>
           <motion.p className="mt-5 font-serif text-xl italic text-champagne sm:text-2xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
@@ -52,9 +58,18 @@ export function Hero() {
       </div>
 
       <Reveal className="section-shell mt-20">
+        <MessageSequence lines={birthdayMessage} />
+      </Reveal>
+
+      <Reveal className="section-shell mt-20">
         <div className="relative mx-auto max-w-3xl rounded-[2rem] border border-cream/10 bg-gradient-to-b from-midnight-800/80 to-midnight-900/60 px-5 py-10 shadow-soft sm:px-10">
           <BirthdayCake />
+          <SecretEnvelope />
         </div>
+      </Reveal>
+
+      <Reveal className="section-shell mt-20">
+        <WishGarden />
       </Reveal>
 
       <a href="#birthday" className="mx-auto mt-12 flex w-fit flex-col items-center gap-1 text-xs uppercase tracking-[0.3em] text-cream/50 hover:text-champagne">

@@ -16,15 +16,68 @@ export const opening = {
   enter: "Enter Your Birthday World",
 };
 
+export const PET_NAMES = "my Baby, my Papa, my Shuttu, my Kutti, my Kanmani";
+
 export const hero = {
-  kicker: "December 7 · Your day",
-  heading: "Happy Birthday, Bhavishya!",
+  kicker: "December 7, 2026 · Your 24th birthday",
+  heading: "Happy 24th Birthday, Bhavishya!",
+  petNames: `To ${PET_NAMES}.`,
   sub: "Today isn't just another date on the calendar. It's the day the world became a little more beautiful because you arrived in it.",
   lead: "Before anything else, I want you to know this: today is all about you.",
   small: [
     "Your smile, your dreams, your happiness, your little moments, your big achievements, and everything that makes you who you are.",
     "Today, I celebrate all of it.",
   ],
+};
+
+/** Shown one line at a time in the birthday hero ("tap to continue"). */
+export const birthdayMessage = [
+  "Twenty-four years ago, the world welcomed a little girl who would grow into someone with her own dreams, her own ambitions, her own beautiful personality — and her own way of making the people around her feel special.",
+  "Today, I don't just want to celebrate the fact that it's your birthday.",
+  "I want to celebrate you.",
+  "Your achievements. Your effort. Your dreams. Your courage. Your growth. Your little expressions. Your smile. Your personality. All the little things that make you Bhavishya.",
+  "May this year take you closer to everything you've been working towards.",
+  "May it bring you new adventures, beautiful opportunities, meaningful friendships, happiness, success, and countless reasons to smile.",
+  "And may you never, ever forget how loved you are.",
+];
+
+/** The wish garden: each flower holds one wish; "another wish" draws the next. */
+export const birthdayWishes = [
+  "I wish you a year that feels lighter than the last one.",
+  "I wish you work that excites you and people who value it.",
+  "I wish you mornings that start slowly and evenings that end with a smile.",
+  "I wish you the confidence to see yourself the way I see you.",
+  "I wish you new places, new friends, and new favourite things.",
+  "I wish you rest whenever you need it — without feeling guilty about it.",
+  "I wish you good news, the kind you want to tell everyone.",
+  "I wish you a Melbourne that keeps feeling more like home.",
+  "I wish you courage on the days that ask for it.",
+  "I wish you every reason to be proud of yourself — because I already am.",
+  "I wish you fewer time zones and more time together.",
+  "I wish you a 24 that you'll look back on and call one of the best.",
+];
+
+/** A tiny envelope hidden in the birthday scene. */
+export const secretNote = {
+  label: "A tiny envelope is tucked behind the cake",
+  heading: "You found it!",
+  text: "This one's small, so I'll keep it simple: I'm so glad you were born, and I'm so lucky that you're mine. Now go back and blow out those candles, birthday girl.",
+  sign: "— A",
+};
+
+/** "Twenty-four, and becoming" — her growth, in facts only. */
+export const growth = {
+  heading: "Twenty-Four, and Becoming",
+  sub: "A little celebration of how far you've come — on your own.",
+  items: [
+    { title: "The quiet girl on the first bench", text: "Focused, reserved, and serious about her studies long before anyone asked her to be." },
+    { title: "The 12th-standard promise", text: "You chose to concentrate on your studies when it mattered — and you followed through." },
+    { title: "A new city", text: "When your family moved to Coimbatore, you started college in a new place and made it yours." },
+    { title: "The leap across the ocean", text: "You prepared for Australia, packed up your life, and moved to another country for your Master's." },
+    { title: "Data Science", text: "You took on a demanding field and kept going — learning, building, and figuring things out." },
+    { title: "Independence", text: "New country, new systems, new routines — and you handled them yourself, with courage and grace." },
+  ],
+  closing: "Twenty-four looks good on you. I can't wait to see what you do with it.",
 };
 
 export const cake = {
@@ -95,20 +148,23 @@ export const countdownCopy = {
 export const birthdayLetter = {
   heading: "A Letter for You",
   button: "Open Your Letter",
+  sender: "Arjun",
+  recipient: "My Bhavishya",
+  address: ["Somewhere in Melbourne,", "under the same sky as me"],
+  date: "7 December 2026",
   salutation: "My dearest Bhavishya,",
   paragraphs: [
-    "Happy Birthday, my love.",
-    "I wish I could be right there beside you today — watching you smile, making you laugh, celebrating this day with you in person. There are miles between us, so I made you this instead: something that might help you feel, even from far away, how special you are to me.",
-    "But today, I don't want this whole message to be about us.",
-    "I want to celebrate you.",
-    "The person you are. The dreams you carry. The things you work so hard for. Your kindness, your smile, your little habits, and all the things that make you so completely, uniquely you.",
-    "I am proud of how far you have come. I hope you keep growing, exploring, achieving, and becoming exactly the person you want to be.",
-    "We have shared so many chapters already. Some were full of laughter, some were full of waiting, some were difficult, and some I will carry with me forever.",
-    "Through all of them, one thing has stayed special to me: having you in my life.",
-    "I hope this birthday brings you a happiness that stays long after the celebrations end. I hope this year gives you countless reasons to smile.",
-    "And I hope that one day, we get to celebrate your birthday without checking time zones, counting hours, or missing each other from different places.",
-    "Until then, I will keep finding ways to make you feel loved, even from far away.",
-    "Happy Birthday, Bhavishya. You deserve a beautiful life.",
+    "Happy 24th birthday, my love.",
+    "I wish I could be right there beside you today — watching you smile, making you laugh, and celebrating this day with you in person. There are oceans and time zones between us, so I built you this little world instead, hoping that somewhere in it you'd feel how special you are to me.",
+    "But before anything about us, I want this letter to be about you.",
+    "You are one of the most hardworking people I know. I've watched you take your studies seriously since school, choose to focus in 12th standard, start college in a new city, and then prepare for and move to another country for your Master's in Data Science. You figured out a new country on your own. You kept going on the days that were hard, and you never made a big deal of how much you were carrying. I am so proud of you.",
+    "I love who you are when nobody is watching: kind in practical, quiet ways, honest even when it's harder, a little shy, a little playful, and so much stronger than you give yourself credit for. You make people feel cared for without announcing it. That's rare, and it's one of my favourite things about you.",
+    "And then there's us. Section A and Section C. The same tuition class, where you knew who I was before I knew you. 11th standard, you on the first bench and me on the floor, pretending I wasn't looking. Republic Day, when I searched the crowd for you and you hid your smile. And that evening, the words I still remember exactly: \"I think we are in love.\"",
+    "Since then, we've lived through so many versions of life together — Chennai and Coimbatore, the COVID months when we talked for hours, the visits that meant so much, your move to Australia, my first job, and last December, when our families found out and we had to be patient until they accepted us. Not every chapter was easy. But we kept choosing each other, and I'd choose you again in every one of them.",
+    "I won't pretend the distance is nothing. I miss you in small, ordinary ways — on good days I want to tell you about, on tired days when I want to sit next to you, and on days like today, when I'd give anything to hand you your cake myself. But I've also seen what distance has shown us: that we can grow on our own and still grow towards each other.",
+    "So here is what I hope for you. I hope 24 is gentle with you and generous to you. I hope your hard work takes you somewhere wonderful. I hope you find new favourite places, and people who see how brilliant you are. And I hope that one day soon, we celebrate your birthday without checking time zones, counting hours, or missing each other from different places.",
+    "Until then, I'll keep finding ways to make you feel loved, even from far away.",
+    "Happy birthday, my Baby, my Papa, my Shuttu, my Kutti, my Kanmani. You deserve a beautiful life, and I want to spend mine cheering you on.",
   ],
   signoff: "With all my love,",
   name: "Arjun",

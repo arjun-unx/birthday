@@ -13,7 +13,9 @@ import { Letters } from "@/sections/Letters";
 import { OurStory } from "@/sections/OurStory";
 import { Reasons } from "@/sections/Reasons";
 import { StarMap } from "@/sections/StarMap";
+import { Growth } from "@/sections/Growth";
 import { Nav } from "./Nav";
+import { PrintProvider } from "./print/PrintProvider";
 import { Opening } from "./Opening";
 
 export function Experience({ skipIntro = false, initialMusic = false }: { skipIntro?: boolean; initialMusic?: boolean }) {
@@ -22,6 +24,7 @@ export function Experience({ skipIntro = false, initialMusic = false }: { skipIn
 
   return (
     <MotionConfig reducedMotion="user">
+      <PrintProvider>
       {!entered && (
         <Opening
           onEnter={(withMusic) => {
@@ -39,6 +42,7 @@ export function Experience({ skipIntro = false, initialMusic = false }: { skipIn
         <Hero />
         <section id="birthday" aria-label="Your birthday">
           <BirthdayDay />
+          <Growth />
           <Countdown />
           <BirthdayLetter />
         </section>
@@ -68,6 +72,7 @@ export function Experience({ skipIntro = false, initialMusic = false }: { skipIn
         <p className="font-hand text-2xl text-champagne/80">Made with love by Arjun, for Bhavishya</p>
         <p className="mt-1">December 7, 2026 · A little universe, made entirely for you.</p>
       </footer>
+      </PrintProvider>
     </MotionConfig>
   );
 }
