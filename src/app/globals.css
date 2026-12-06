@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(1200px 800px at 80% -10%, rgba(143, 123, 214, 0.18), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(201, 138, 155, 0.1), transparent 60%),
+    #070a1c;
+}
+
+::selection {
+  background: rgba(232, 201, 143, 0.35);
+}
+
+@layer components {
+  .section-shell {
+    @apply relative mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .kicker {
+    @apply font-sans text-xs font-semibold uppercase tracking-[0.3em] text-champagne/80;
+  }
+  .heading-xl {
+    @apply font-serif text-[2.4rem] font-medium leading-[1.05] text-cream sm:text-6xl lg:text-7xl;
+  }
+  .heading-lg {
+    @apply font-serif text-[2rem] font-medium leading-tight text-cream sm:text-5xl;
+  }
+  .body-copy {
+    @apply font-sans text-base leading-relaxed text-cream/80 sm:text-lg;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-champagne px-7 py-3 font-sans text-sm font-bold tracking-wide text-midnight-900 shadow-glow transition hover:bg-[#f0d6a4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-midnight-900 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-cream/25 px-5 py-2 font-sans text-sm font-semibold text-cream/90 transition hover:border-champagne/70 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne;
+  }
+  .card-paper {
+    @apply rounded-3xl bg-cream text-midnight-900 shadow-soft;
+  }
+  .frame-art {
+    @apply overflow-hidden rounded-[1.75rem] border border-cream/10 bg-midnight-800 shadow-soft;
+  }
+}
+
+/* SVG ambient motion (disabled for reduced motion below) */
+.svg-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.svg-flicker {
+  animation: flicker 0.7s ease-in-out infinite;
+  transform-box: fill-box;
+}
+.svg-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+.svg-rain {
+  animation: rain 0.9s linear infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.15); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes rain {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(12px); }
+}
+
+.letter-paper {
+  background:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(201, 162, 95, 0.18) 32px),
+    linear-gradient(180deg, #fffaf0, #fbf3e4);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

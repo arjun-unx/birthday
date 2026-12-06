@@ -1,0 +1,73 @@
+"use client";
+
+import { MotionConfig } from "framer-motion";
+import { useState } from "react";
+import { BirthdayDay } from "@/sections/BirthdayDay";
+import { BirthdayLetter } from "@/sections/BirthdayLetter";
+import { BucketList } from "@/sections/BucketList";
+import { Countdown } from "@/sections/Countdown";
+import { Finale } from "@/sections/Finale";
+import { Gallery } from "@/sections/Gallery";
+import { Hero } from "@/sections/Hero";
+import { Letters } from "@/sections/Letters";
+import { OurStory } from "@/sections/OurStory";
+import { Reasons } from "@/sections/Reasons";
+import { StarMap } from "@/sections/StarMap";
+import { Nav } from "./Nav";
+import { Opening } from "./Opening";
+
+export function Experience() {
+  const [entered, setEntered] = useState(false);
+  const [music, setMusic] = useState(false);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      {!entered && (
+        <Opening
+          onEnter={(withMusic) => {
+            setMusic(withMusic);
+            setEntered(true);
+          }}
+        />
+      )}
+      <a href="#home" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-champagne focus:px-4 focus:py-2 focus:text-midnight-900">
+        Skip to content
+      </a>
+      <Nav musicOn={music} />
+      <main>
+        {/* 1 · The birthday comes first */}
+        <Hero />
+        <section id="birthday" aria-label="Your birthday">
+          <BirthdayDay />
+          <Countdown />
+          <BirthdayLetter />
+        </section>
+        {/* 2 · Our story */}
+        <section id="story" aria-label="Our story">
+          <OurStory />
+          <Gallery />
+        </section>
+        {/* 3 · Personal surprises */}
+        <section id="reasons" aria-label="100 reasons">
+          <Reasons />
+        </section>
+        <section id="letters" aria-label="Eight letters">
+          <Letters />
+        </section>
+        {/* 4 · The future */}
+        <section id="future" aria-label="Our future">
+          <BucketList />
+          <StarMap />
+        </section>
+        {/* 5 · Finale */}
+        <section id="surprise" aria-label="A little surprise">
+          <Finale />
+        </section>
+      </main>
+      <footer className="border-t border-cream/10 py-10 text-center text-sm text-cream/50">
+        <p className="font-hand text-2xl text-champagne/80">Made with love by Arjun, for Bhavishya</p>
+        <p className="mt-1">December 7, 2026 · A little universe, made entirely for you.</p>
+      </footer>
+    </MotionConfig>
+  );
+}
